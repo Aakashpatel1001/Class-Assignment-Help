@@ -1,0 +1,374 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- 1. Home & Hero Section -->
+<section class="hero-section" id="home" aria-labelledby="hero-heading">
+  <div class="hero-backdrop" aria-hidden="true"></div>
+  <div class="container hero-shell">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <p class="hero-eyebrow">{{ hero.eyebrow }}</p>
+        <h1 class="hero-title" id="hero-heading">
+          {{ hero.headline }}
+          <span class="hero-title-accent">{{ hero.headline_accent }}</span>
+        </h1>
+        <p class="hero-subtitle">{{ hero.subheadline }}</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-gold btn-lg" href="{{ hero.primary_cta.href }}">
+            <span>{{ hero.primary_cta.label }}</span>
+            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a class="btn btn-glass btn-lg" href="{{ hero.secondary_cta.href }}">
+            {{ hero.secondary_cta.label }}
+          </a>
+        </div>
+
+        <ul class="hero-highlights" aria-label="Key academic guarantees">
+          {% for item in hero.highlights %}
+          <li>
+            <span class="hero-check" aria-hidden="true">&#10003;</span>
+            <span>{{ item }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <aside class="hero-dossier" aria-label="{{ hero.summary_card.title }}">
+        <div class="dossier-topbar">
+          <span class="dossier-kicker">{{ hero.summary_card.title }}</span>
+          <span class="dossier-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>{{ hero.summary_card.status }}</span>
+          </span>
+        </div>
+
+        <div class="dossier-body">
+          <div class="dossier-tabs" role="tablist" aria-label="Coursework preview tracks">
+            {% for track in hero.summary_card.tracks %}
+            <button type="button" class="dossier-tab{% if forloop.first %} is-active{% endif %}" role="tab"
+              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+              aria-controls="dossier-panel-{{ track.id }}" id="dossier-tab-{{ track.id }}" data-track="{{ track.id }}">
+              {{ track.label }}
+            </button>
+            {% endfor %}
+          </div>
+
+          {% for track in hero.summary_card.tracks %}
+          <div class="dossier-panel{% if forloop.first %} is-active{% endif %}" id="dossier-panel-{{ track.id }}"
+            role="tabpanel" aria-labelledby="dossier-tab-{{ track.id }}" {% if not forloop.first %}hidden{% endif %}>
+            <div class="dossier-sample">
+              <div class="sample-head">
+                <h3>{{ track.sample_title }}</h3>
+                <span class="sample-rate">{{ track.rate }}</span>
+              </div>
+              <p class="sample-meta">{{ track.sample_meta }}</p>
+            </div>
+
+            <dl class="dossier-checks">
+              {% for row in track.checks %}
+              <div class="dossier-check-row">
+                <dt>
+                  <span class="dossier-check-mark" aria-hidden="true">&#10003;</span>
+                  <span>{{ row.label }}</span>
+                </dt>
+                <dd>{{ row.value }}</dd>
+              </div>
+              {% endfor %}
+            </dl>
+
+            <ul class="dossier-tags" aria-label="Included deliverables">
+              {% for tag in track.tags %}
+              <li>{{ tag }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endfor %}
+
+          <div class="dossier-footer">
+            <span class="dossier-price-hint">No account required for quote</span>
+            <a class="dossier-link" href="#pricing-cta">Calculate Quote &rarr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Service Highlights -->
+<section class="section section-surface" id="services" aria-labelledby="services-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">{{ services.eyebrow }}</span>
+      <h2 class="section-title" id="services-heading">{{ services.title }}</h2>
+      <p class="section-subtitle">{{ services.subtitle }}</p>
+    </div>
+
+    <div class="services-grid">
+      {% for service in services.items %}
+      <article class="service-card">
+        <span class="service-tag">{{ service.tag }}</span>
+        <h3 class="service-title">{{ service.title }}</h3>
+        <p class="service-desc">{{ service.description }}</p>
+        <div class="service-meta">
+          <span class="meta-label">Includes:</span>
+          <span class="meta-value">{{ service.deliverables }}</span>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 3. Trust & Proof -->
+<section class="section" id="trust" aria-labelledby="trust-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">{{ trust.eyebrow }}</span>
+      <h2 class="section-title" id="trust-heading">{{ trust.title }}</h2>
+      <p class="section-subtitle">{{ trust.subtitle }}</p>
+    </div>
+
+    <div class="testimonials-grid" aria-label="Student feedback">
+      {% for review in trust.testimonials %}
+      <blockquote class="testimonial-card">
+        <div class="testimonial-top">
+          <span class="testimonial-stars" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span class="testimonial-verified">Verified Student</span>
+        </div>
+        <p class="testimonial-quote">“{{ review.quote }}”</p>
+        <footer class="testimonial-author">
+          <span class="author-badge" aria-hidden="true">{{ review.initials }}</span>
+          <div class="author-meta">
+            <strong>{{ review.author }}</strong>
+            <span>{{ review.context }}</span>
+          </div>
+        </footer>
+      </blockquote>
+      {% endfor %}
+    </div>
+
+    <div class="proof-ledger" role="list" aria-label="Performance metrics">
+      {% for metric in trust.metrics %}
+      <div class="proof-cell" role="listitem">
+        <span class="proof-value">{{ metric.value }}</span>
+        <span class="proof-label">{{ metric.label }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 4. Process -->
+<section class="section section-surface" id="process" aria-labelledby="process-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">{{ process.eyebrow }}</span>
+      <h2 class="section-title" id="process-heading">{{ process.title }}</h2>
+      <p class="section-subtitle">{{ process.subtitle }}</p>
+    </div>
+
+    <ol class="process-grid">
+      {% for step in process.steps %}
+      <li class="process-card">
+        <span class="step-number">{{ step.number }}</span>
+        <h3 class="step-title">{{ step.title }}</h3>
+        <p class="step-desc">{{ step.description }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<!-- 5. Pricing CTA -->
+<section class="section" id="pricing-cta" aria-labelledby="pricing-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">{{ pricing_cta.eyebrow }}</span>
+      <h2 class="section-title" id="pricing-heading">{{ pricing_cta.title }}</h2>
+      <p class="section-subtitle">{{ pricing_cta.subtitle }}</p>
+    </div>
+
+    <div class="pricing-grid">
+      {% for tier in pricing_cta.tiers %}
+      <article class="pricing-card {% if tier.featured %}pricing-card-featured{% endif %}">
+        {% if tier.featured %}
+        <span class="featured-badge">Most Requested</span>
+        {% endif %}
+        <h3 class="tier-name">{{ tier.name }}</h3>
+        <p class="tier-turnaround">Turnaround: {{ tier.turnaround }}</p>
+        <div class="tier-price">
+          <span class="price-amount">{{ tier.rate }}</span>
+          <span class="price-unit">{{ tier.unit }}</span>
+        </div>
+        <p class="tier-note">{{ tier.note }}</p>
+        <a class="btn {% if tier.featured %}btn-primary{% else %}btn-outline{% endif %} btn-block" href="#contact-cta">
+          Select {{ tier.name }}
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="estimator-bar" aria-label="Quick estimate calculator">
+      <div class="estimator-info">
+        <h3>Quick Estimate Preview</h3>
+        <ul class="included-list">
+          {% for inc in pricing_cta.included %}
+          <li>{{ inc }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="estimator-controls">
+        <label class="field-group">
+          <span>Pages / Modules</span>
+          <input type="number" id="calc-pages" min="1" max="100" value="4">
+        </label>
+        <div class="field-group">
+          <label for="calc-turnaround"><span>Turnaround</span></label>
+          <select id="calc-turnaround" data-custom-select>
+            <option value="standard" data-meta="5–7 Days • $14/pg">Standard (5–7 Days)</option>
+            <option value="priority" data-meta="48–72 Hours • $19/pg" selected>Priority (48–72 Hours)</option>
+            <option value="express" data-meta="24 Hours • $26/pg">Express (24 Hours)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="calc-level"><span>Academic Level</span></label>
+          <select id="calc-level" data-custom-select>
+            <option value="high_school" data-meta="0.9x Rate">High School</option>
+            <option value="undergraduate" data-meta="Standard 1.0x" selected>Undergraduate</option>
+            <option value="graduate" data-meta="Master's / PhD">Graduate / Master’s</option>
+          </select>
+        </div>
+        <div class="estimate-output">
+          <span class="estimate-label">Estimated Starting Total</span>
+          <strong class="estimate-value" id="calc-result">$76.00</strong>
+          <a class="btn btn-primary btn-sm" id="apply-estimate-btn" href="#contact-cta">
+            {{ pricing_cta.primary_cta.label }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. FAQs -->
+<section class="section section-surface" id="faqs" aria-labelledby="faqs-heading">
+  <div class="container faq-container">
+    <div class="section-header">
+      <span class="section-eyebrow">{{ faqs.eyebrow }}</span>
+      <h2 class="section-title" id="faqs-heading">{{ faqs.title }}</h2>
+      <p class="section-subtitle">{{ faqs.subtitle }}</p>
+    </div>
+
+    <div class="faq-list">
+      {% for faq in faqs.items %}
+      <article class="faq-item">
+        <h3 class="faq-question-heading">
+          <button class="faq-trigger" type="button" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
+            aria-controls="faq-panel-{{ forloop.counter }}" id="faq-trigger-{{ forloop.counter }}">
+            <span>{{ faq.question }}</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="faq-panel" id="faq-panel-{{ forloop.counter }}" role="region"
+          aria-labelledby="faq-trigger-{{ forloop.counter }}" {% if not forloop.first %}hidden{% endif %}>
+          <p>{{ faq.answer }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 7. Contact CTA -->
+<section class="section contact-section" id="contact-cta" aria-labelledby="contact-heading">
+  <div class="contact-backdrop" aria-hidden="true"></div>
+  <div class="container contact-grid">
+    <div class="contact-copy">
+      <p class="hero-eyebrow">{{ contact_cta.eyebrow }}</p>
+      <h2 class="contact-title" id="contact-heading">{{ contact_cta.title }}</h2>
+      <p class="contact-subtitle">{{ contact_cta.subtitle }}</p>
+
+      <ul class="contact-guarantees">
+        {% for item in contact_cta.guarantees %}
+        <li>
+          <span class="hero-check" aria-hidden="true">&#10003;</span>
+          <span>{{ item }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+
+      <div class="contact-direct">
+        <a class="btn btn-glass btn-lg" href="{{ contact_cta.secondary_cta.href }}">
+          <span>{{ contact_cta.secondary_cta.label }}</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+        <div class="contact-sla-note">
+          <span class="contact-sla-label">Direct Desk Email</span>
+          <strong>{{ site.support_email }}</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="inquiry-card">
+      <div class="inquiry-card-header">
+        <div>
+          <h3>Request a Scope &amp; Quote</h3>
+          <p class="inquiry-caption">No account required. Direct response within {{ site.response_sla }}.</p>
+        </div>
+        <span class="inquiry-badge">Free Quote</span>
+      </div>
+
+      <form id="inquiry-form" novalidate>
+        {% csrf_token %}
+        <div class="form-row">
+          <label class="field-group">
+            <span>Your Name</span>
+            <input type="text" name="name" id="inquiry-name" placeholder="e.g., Alex Morgan" required>
+          </label>
+          <label class="field-group">
+            <span>Email Address</span>
+            <input type="email" name="email" id="inquiry-email" placeholder="alex@university.edu" required>
+          </label>
+        </div>
+
+        <label class="field-group">
+          <span>Course / Assignment Topic</span>
+          <input type="text" name="subject" id="inquiry-subject"
+            placeholder="e.g., Microeconomics Case Study or Python Lab" required>
+        </label>
+
+        <div class="form-row form-row-3">
+          <label class="field-group">
+            <span>Pages / Modules</span>
+            <input type="number" name="pages" id="inquiry-pages" min="1" max="100" value="4" required>
+          </label>
+          <div class="field-group">
+            <label for="inquiry-turnaround"><span>Turnaround</span></label>
+            <select name="turnaround" id="inquiry-turnaround" data-custom-select>
+              <option value="standard" data-meta="5–7 Days • $14/pg">Standard (5–7 Days)</option>
+              <option value="priority" data-meta="48–72 Hours • $19/pg" selected>Priority (48–72 Hours)</option>
+              <option value="express" data-meta="24 Hours • $26/pg">Express (24 Hours)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="inquiry-level"><span>Level</span></label>
+            <select name="level" id="inquiry-level" data-custom-select>
+              <option value="high_school" data-meta="0.9x Rate">High School</option>
+              <option value="undergraduate" data-meta="Standard 1.0x" selected>Undergraduate</option>
+              <option value="graduate" data-meta="Master's / PhD">Graduate</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-block btn-lg" type="submit">
+          {{ contact_cta.primary_cta_label }}
+        </button>
+
+        <div class="form-status" id="inquiry-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
