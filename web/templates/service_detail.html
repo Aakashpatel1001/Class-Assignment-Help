@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block title %}{{ service.title }} — {{ site.brand_name }}{% endblock %}
+
+{% block content %}
+<section class="page-banner" aria-labelledby="service-detail-heading">
+  <div class="hero-backdrop" aria-hidden="true"></div>
+  <div class="container page-banner-inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/services/">Services</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ service.title }}</span>
+    </nav>
+    <p class="hero-eyebrow">{{ service.tag }}</p>
+    <h1 class="page-banner-title" id="service-detail-heading">{{ service.title }}</h1>
+    <p class="page-banner-subtitle">{{ service.summary }}</p>
+
+    <div class="detail-meta-bar">
+      <div class="detail-meta-item">
+        <span>Starting Rate</span>
+        <strong>{{ service.starting_rate }}</strong>
+      </div>
+      <div class="detail-meta-item">
+        <span>Turnaround</span>
+        <strong>{{ service.turnaround_options }}</strong>
+      </div>
+      <div class="detail-meta-item">
+        <span>Academic Levels</span>
+        <strong>{{ service.academic_levels }}</strong>
+      </div>
+      <div class="detail-meta-item">
+        <span>Citation Styles</span>
+        <strong>{{ service.citation_styles|join:", " }}</strong>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <a class="btn btn-gold btn-lg" href="/?subject={{ service.title|urlencode }}#contact-cta">
+        <span>Request {{ service.title }}</span>
+        <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="btn btn-glass btn-lg" href="/services/">All Services</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="includes-heading">
+  <div class="container detail-layout">
+    <div class="detail-main">
+      <div class="section-header">
+        <span class="section-eyebrow">What Is Included</span>
+        <h2 class="section-title" id="includes-heading">Deliverables &amp; Scope Breakdown</h2>
+        <p class="section-subtitle">{{ service.description }}</p>
+      </div>
+
+      <div class="includes-list-grid">
+        {% for inc in service.includes %}
+          <article class="include-detail-card">
+            <h3>{{ inc.title }}</h3>
+            <p>{{ inc.detail }}</p>
+          </article>
+        {% endfor %}
+      </div>
+
+      <div class="detail-subsection">
+        <h2 class="detail-subheading">Delivery Workflow</h2>
+        <ol class="detail-workflow-list">
+          {% for step in service.workflow %}
+            <li>
+              <span class="step-number">0{{ forloop.counter }}</span>
+              <p>{{ step }}</p>
+            </li>
+          {% endfor %}
+        </ol>
+      </div>
+
+      <div class="detail-subsection">
+        <h2 class="detail-subheading">Common Assignment Types</h2>
+        <ul class="topic-chip-list">
+          {% for topic in service.sample_topics %}
+            <li>{{ topic }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      {% if service.faqs %}
+        <div class="detail-subsection">
+          <h2 class="detail-subheading">Service FAQs</h2>
+          <div class="faq-list">
+            {% for faq in service.faqs %}
+              <article class="faq-item">
+                <h3 class="faq-question-heading">
+                  <button
+                    class="faq-trigger"
+                    type="button"
+                    aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
+                    aria-controls="svc-faq-{{ forloop.counter }}"
+                    id="svc-faq-trigger-{{ forloop.counter }}"
+                  >
+                    <span>{{ faq.question }}</span>
+                    <span class="faq-icon" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div
+                  class="faq-panel"
+                  id="svc-faq-{{ forloop.counter }}"
+                  role="region"
+                  aria-labelledby="svc-faq-trigger-{{ forloop.counter }}"
+                  {% if not forloop.first %}hidden{% endif %}
+                >
+                  <p>{{ faq.answer }}</p>
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+    </div>
+
+    <aside class="detail-sidebar" aria-label="Related subjects and services">
+      <div class="sidebar-panel">
+        <h3>Relevant Subject Categories</h3>
+        <p class="sidebar-copy">Explore departments frequently paired with this service:</p>
+        <ul class="sidebar-links">
+          {% for subject in related_subjects %}
+            <li>
+              <a href="/subjects/{{ subject.slug }}/">
+                <strong>{{ subject.title }}</strong>
+                <span>{{ subject.badge }} &rarr;</span>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="sidebar-panel">
+        <h3>Standard Guarantees</h3>
+        <ul class="included-list">
+          {% for inc in standard_inclusions|slice:":4" %}
+            <li>{{ inc.title }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="sidebar-panel">
+        <h3>Other Services</h3>
+        <ul class="sidebar-links">
+          {% for item in other_services %}
+            <li>
+              <a href="/services/{{ item.slug }}/">
+                <strong>{{ item.title }}</strong>
+                <span>{{ item.starting_rate }} &rarr;</span>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

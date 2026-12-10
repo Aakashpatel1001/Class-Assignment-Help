@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.eyebrow }} — {{ site.brand_name }}{% endblock %}
+
+{% block content %}
+<section class="page-banner" aria-labelledby="subjects-overview-heading">
+  <div class="hero-backdrop" aria-hidden="true"></div>
+  <div class="container page-banner-inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/services/">Services</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Subjects</span>
+    </nav>
+    <p class="hero-eyebrow">{{ page.eyebrow }}</p>
+    <h1 class="page-banner-title" id="subjects-overview-heading">{{ page.title }}</h1>
+    <p class="page-banner-subtitle">{{ page.subtitle }}</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="directory-heading">
+  <div class="container">
+    <div class="directory-toolbar">
+      <div class="section-header">
+        <span class="section-eyebrow">Discipline Categories</span>
+        <h2 class="section-title" id="directory-heading">Find Your Department or Course Track</h2>
+      </div>
+      <label class="field-group directory-search">
+        <span>Filter subjects or topics</span>
+        <input
+          type="search"
+          id="subject-filter-input"
+          placeholder="Search Python, Nursing, Economics, APA..."
+          aria-label="Filter subject categories"
+        >
+      </label>
+    </div>
+
+    <div class="subjects-grid" id="subjects-grid">
+      {% for subject in subjects %}
+        <article
+          class="subject-card"
+          data-search="{{ subject.title|lower }} {{ subject.badge|lower }} {{ subject.coursework_topics|join:' '|lower }} {{ subject.citation_formats|join:' '|lower }}"
+        >
+          <div class="catalog-card-top">
+            <span class="service-tag">{{ subject.badge }}</span>
+            <span class="catalog-rate">{{ subject.citation_formats|join:" • " }}</span>
+          </div>
+          <h3 class="catalog-title">{{ subject.title }}</h3>
+          <p class="catalog-summary">{{ subject.summary }}</p>
+
+          <ul class="topic-chip-list topic-chip-list-sm">
+            {% for topic in subject.coursework_topics|slice:":4" %}
+              <li>{{ topic }}</li>
+            {% endfor %}
+          </ul>
+
+          <div class="catalog-footer">
+            <span class="catalog-turnaround">{{ subject.coursework_topics|length }} core areas</span>
+            <a class="service-card-link" href="/subjects/{{ subject.slug }}/">
+              <span>View category</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    <p class="empty-filter-msg" id="subjects-empty-msg" hidden>
+      No matching category found. Try a broader keyword or <a href="/#contact-cta">send your syllabus directly</a>.
+    </p>
+  </div>
+</section>
+{% endblock %}

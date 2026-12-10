@@ -1,10 +1,13 @@
 """Tests for Section 20 folder structure, Homepage Redesign (Part 1), and API resources."""
 
+import html
 from pathlib import Path
 
 from django.conf import settings
 from django.contrib.staticfiles import finders
 from django.test import SimpleTestCase
+
+from web.apps.content.data import SERVICES_CATALOG, SUBJECT_CATEGORIES
 
 
 class Section20FolderStructureTests(SimpleTestCase):
@@ -103,3 +106,55 @@ class ApiResourcesTests(SimpleTestCase):
         body = good_response.json()
         self.assertTrue(body["ok"])
         self.assertEqual(body["estimate"]["estimated_usd"], 76.0)
+
+    def test_services_and_subjects_resources(self) -> None:
+        services_res = self.client.get("/api/resources/services/")
+        self.assertEqual(services_res.status_code, 200)
+        services_data = services_res.json()
+        self.assertEqual(len(services_data["services"]), len(SERVICES_CATALOG))
+        self.assertIn("standard_inclusions", services_data)
+
+        subjects_res = self.client.get("/api/resources/subjects/")
+        self.assertEqual(subjects_res.status_code, 200)
+        self.assertEqual(len(subjects_res.json()["subjects"]), len(SUBJECT_CATEGORIES))
+
+
+class AcademicSupportServicesTests(SimpleTestCase):
+    """Verify Service Overview, Service Detail, and Subject/Category pages."""
+
+    def test_services_overview_page(self) -> None:
+        response = self.client.get("/services/")
+        self.assertEqual(response.status_code, 200)
+        rendered = response.content.decode("utf-8")
+        self.assertIn("Client-Approved Services", rendered)
+        for service in SERVICES_CATALOG:
+            self.assertIn(html.escape(service["title"]), rendered)
+            self.assertIn(f"/services/{service['slug']}/", rendered)
+
+    def test_every_service_detail_page_renders_and_unknown_returns_404(self) -> None:
+        for service in SERVICES_CATALOG:
+            response = self.client.get(f"/services/{service['slug']}/")
+            self.assertEqual(response.status_code, 200)
+            rendered = response.content.decode("utf-8")
+            self.assertIn(html.escape(service["title"]), rendered)
+            self.assertIn("Deliverables &amp; Scope Breakdown", rendered)
+
+        missing = self.client.get("/services/non-existent-service/")
+        self.assertEqual(missing.status_code, 404)
+
+    def test_subjects_overview_and_category_detail_pages(self) -> None:
+        directory_res = self.client.get("/subjects/")
+        self.assertEqual(directory_res.status_code, 200)
+        directory_html = directory_res.content.decode("utf-8")
+        for subject in SUBJECT_CATEGORIES:
+            self.assertIn(html.escape(subject["title"]), directory_html)
+            self.assertIn(f"/subjects/{subject['slug']}/", directory_html)
+
+            detail_res = self.client.get(f"/subjects/{subject['slug']}/")
+            self.assertEqual(detail_res.status_code, 200)
+            detail_html = detail_res.content.decode("utf-8")
+            self.assertIn(html.escape(subject["title"]), detail_html)
+            self.assertIn("Covered Coursework Topics", detail_html)
+
+        missing_subject = self.client.get("/subjects/unknown-department/")
+        self.assertEqual(missing_subject.status_code, 404)

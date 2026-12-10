@@ -5,6 +5,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initCustomSelects();
   initFaqAccordion();
   initEstimatePreview();
+  initSubjectPrefill();
+  initSubjectFilter();
   initInquiryForm();
   initScrollTopButton();
 });
@@ -66,14 +68,19 @@ function initNavAnimation() {
   navList.addEventListener("mouseleave", () => moveIndicatorTo(getActiveLink()));
   window.addEventListener("resize", () => moveIndicatorTo(getActiveLink()));
 
-  // Scroll-spy to glide the active pill as sections enter the viewport
-  const sectionMap = links
-    .map((link) => {
-      const id = link.getAttribute("href");
-      const section = id && id.startsWith("#") ? document.querySelector(id) : null;
-      return section ? { link, section } : null;
-    })
-    .filter(Boolean);
+  // Scroll-spy to glide the active indicator on the homepage
+  const isHomePage = window.location.pathname === "/";
+  const sectionMap = isHomePage
+    ? links
+        .map((link) => {
+          const href = link.getAttribute("href") || "";
+          const hashIndex = href.indexOf("#");
+          const hash = hashIndex >= 0 ? href.slice(hashIndex) : "";
+          const section = hash ? document.querySelector(hash) : null;
+          return section ? { link, section } : null;
+        })
+        .filter(Boolean)
+    : [];
 
   if ("IntersectionObserver" in window && sectionMap.length > 0) {
     const observer = new IntersectionObserver(
@@ -398,4 +405,42 @@ function initScrollTopButton() {
 
   window.addEventListener("scroll", toggleVisibility, { passive: true });
   toggleVisibility();
+}
+
+function initSubjectPrefill() {
+  const subjectInput = document.getElementById("inquiry-subject");
+  if (!subjectInput) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const prefill = params.get("subject");
+  if (prefill && !subjectInput.value.trim()) {
+    subjectInput.value = prefill;
+  }
+}
+
+function initSubjectFilter() {
+  const input = document.getElementById("subject-filter-input");
+  const grid = document.getElementById("subjects-grid");
+  const emptyMsg = document.getElementById("subjects-empty-msg");
+  if (!input || !grid) return;
+
+  const cards = Array.from(grid.querySelectorAll(".subject-card"));
+
+  const applyFilter = () => {
+    const query = input.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    cards.forEach((card) => {
+      const haystack = card.dataset.search || "";
+      const match = !query || haystack.includes(query);
+      card.hidden = !match;
+      if (match) visibleCount += 1;
+    });
+
+    if (emptyMsg) {
+      emptyMsg.hidden = visibleCount > 0;
+    }
+  };
+
+  input.addEventListener("input", applyFilter);
 }

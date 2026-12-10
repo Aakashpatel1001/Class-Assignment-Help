@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.eyebrow }} — {{ site.brand_name }}{% endblock %}
+
+{% block content %}
+<section class="page-banner" aria-labelledby="services-overview-heading">
+  <div class="hero-backdrop" aria-hidden="true"></div>
+  <div class="container page-banner-inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Services</span>
+    </nav>
+    <p class="hero-eyebrow">{{ page.eyebrow }}</p>
+    <h1 class="page-banner-title" id="services-overview-heading">{{ page.title }}</h1>
+    <p class="page-banner-subtitle">{{ page.subtitle }}</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold btn-lg" href="/#contact-cta">
+        <span>Request Assignment Quote</span>
+        <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="btn btn-glass btn-lg" href="/subjects/">Browse Subject Categories</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="catalog-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Approved Service Catalog</span>
+      <h2 class="section-title" id="catalog-heading">Six Specialized Support Tracks</h2>
+      <p class="section-subtitle">
+        Select any service below to inspect deliverables, turnaround options, and
+        supported academic formats.
+      </p>
+    </div>
+
+    <div class="services-catalog-grid">
+      {% for service in services %}
+        <article class="catalog-card">
+          <div class="catalog-card-top">
+            <span class="service-tag">{{ service.tag }}</span>
+            <span class="catalog-rate">{{ service.starting_rate }}</span>
+          </div>
+          <h3 class="catalog-title">{{ service.title }}</h3>
+          <p class="catalog-summary">{{ service.summary }}</p>
+
+          <ul class="catalog-includes" aria-label="Key inclusions for {{ service.title }}">
+            {% for inc in service.includes|slice:":3" %}
+              <li>{{ inc.title }}</li>
+            {% endfor %}
+          </ul>
+
+          <div class="catalog-footer">
+            <span class="catalog-turnaround">{{ service.turnaround_options }}</span>
+            <a class="service-card-link" href="/services/{{ service.slug }}/">
+              <span>Inspect service</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-surface" aria-labelledby="inclusions-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Standard Inclusions</span>
+      <h2 class="section-title" id="inclusions-heading">What Every Service Includes by Default</h2>
+      <p class="section-subtitle">
+        Regardless of coursework type or deadline, every engagement includes these
+        six baseline quality commitments.
+      </p>
+    </div>
+
+    <div class="inclusions-grid">
+      {% for item in standard_inclusions %}
+        <article class="inclusion-card">
+          <span class="inclusion-index">0{{ forloop.counter }}</span>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.detail }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="subjects-preview-heading">
+  <div class="container">
+    <div class="section-header-row">
+      <div class="section-header">
+        <span class="section-eyebrow">Supported Disciplines</span>
+        <h2 class="section-title" id="subjects-preview-heading">Explore Subject &amp; Category Pages</h2>
+        <p class="section-subtitle">
+          See covered coursework topics, citation formats, and specialist methods by department.
+        </p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="/subjects/">View All Categories</a>
+    </div>
+
+    <div class="subject-strip-grid">
+      {% for subject in subjects %}
+        <a class="subject-strip-card" href="/subjects/{{ subject.slug }}/">
+          <span class="service-tag">{{ subject.badge }}</span>
+          <h3>{{ subject.title }}</h3>
+          <p>{{ subject.summary }}</p>
+          <span class="service-card-link">Explore discipline &rarr;</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

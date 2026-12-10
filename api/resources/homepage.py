@@ -8,7 +8,12 @@ from typing import Any
 from django.http import HttpRequest, JsonResponse
 from django.views.decorators.http import require_GET, require_POST
 
-from web.apps.content.data import get_homepage_context
+from web.apps.content.data import (
+    SERVICES_CATALOG,
+    STANDARD_INCLUSIONS,
+    SUBJECT_CATEGORIES,
+    get_homepage_context,
+)
 
 TURNAROUND_RATES = {
     "standard": {"label": "Standard (5-7 Days)", "rate": 14},
@@ -33,6 +38,23 @@ def health_resource(request: HttpRequest) -> JsonResponse:
 def homepage_resource(request: HttpRequest) -> JsonResponse:
     """Expose structured homepage section data as a JSON resource."""
     return JsonResponse(get_homepage_context())
+
+
+@require_GET
+def services_resource(request: HttpRequest) -> JsonResponse:
+    """Expose client-approved academic support services and standard inclusions."""
+    return JsonResponse(
+        {
+            "services": SERVICES_CATALOG,
+            "standard_inclusions": STANDARD_INCLUSIONS,
+        }
+    )
+
+
+@require_GET
+def subjects_resource(request: HttpRequest) -> JsonResponse:
+    """Expose academic subject/category definitions."""
+    return JsonResponse({"subjects": SUBJECT_CATEGORIES})
 
 
 @require_POST

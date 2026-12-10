@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}{{ subject.title }} — {{ site.brand_name }}{% endblock %}
+
+{% block content %}
+<section class="page-banner" aria-labelledby="subject-detail-heading">
+  <div class="hero-backdrop" aria-hidden="true"></div>
+  <div class="container page-banner-inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/subjects/">Subjects</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ subject.title }}</span>
+    </nav>
+    <p class="hero-eyebrow">{{ subject.badge }}</p>
+    <h1 class="page-banner-title" id="subject-detail-heading">{{ subject.title }}</h1>
+    <p class="page-banner-subtitle">{{ subject.summary }}</p>
+
+    <div class="detail-meta-bar">
+      <div class="detail-meta-item">
+        <span>Citation Formats</span>
+        <strong>{{ subject.citation_formats|join:", " }}</strong>
+      </div>
+      <div class="detail-meta-item">
+        <span>Methods &amp; Tools</span>
+        <strong>{{ subject.tools_methods|join:", " }}</strong>
+      </div>
+      <div class="detail-meta-item">
+        <span>Core Topics</span>
+        <strong>{{ subject.coursework_topics|length }} Subject Areas</strong>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <a class="btn btn-gold btn-lg" href="/?subject={{ subject.title|urlencode }}#contact-cta">
+        <span>Request {{ subject.badge }} Help</span>
+        <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="btn btn-glass btn-lg" href="/subjects/">All Subject Categories</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="subject-scope-heading">
+  <div class="container detail-layout">
+    <div class="detail-main">
+      <div class="section-header">
+        <span class="section-eyebrow">Academic Approach</span>
+        <h2 class="section-title" id="subject-scope-heading">How Specialists Support {{ subject.title }}</h2>
+        <p class="section-subtitle">{{ subject.approach }}</p>
+      </div>
+
+      <div class="detail-subsection">
+        <h2 class="detail-subheading">Covered Coursework Topics</h2>
+        <ul class="topic-chip-list">
+          {% for topic in subject.coursework_topics %}
+            <li>{{ topic }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="detail-subsection">
+        <h2 class="detail-subheading">Representative Assignment Briefs</h2>
+        <div class="sample-briefs-grid">
+          {% for brief in subject.sample_briefs %}
+            <article class="include-detail-card">
+              <span class="inclusion-index">Example 0{{ forloop.counter }}</span>
+              <p>{{ brief }}</p>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="detail-subsection">
+        <h2 class="detail-subheading">Applicable Support Services</h2>
+        <div class="applicable-services-grid">
+          {% for service in applicable_services %}
+            <article class="catalog-card">
+              <div class="catalog-card-top">
+                <span class="service-tag">{{ service.tag }}</span>
+                <span class="catalog-rate">{{ service.starting_rate }}</span>
+              </div>
+              <h3 class="catalog-title">{{ service.title }}</h3>
+              <p class="catalog-summary">{{ service.description }}</p>
+              <a class="service-card-link" href="/services/{{ service.slug }}/">
+                <span>View service details</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <aside class="detail-sidebar" aria-label="Other subject categories">
+      <div class="sidebar-panel">
+        <h3>Standard Quality Guarantees</h3>
+        <ul class="included-list">
+          {% for inc in standard_inclusions|slice:":4" %}
+            <li>{{ inc.title }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="sidebar-panel">
+        <h3>Other Subject Categories</h3>
+        <ul class="sidebar-links">
+          {% for item in other_subjects %}
+            <li>
+              <a href="/subjects/{{ item.slug }}/">
+                <strong>{{ item.title }}</strong>
+                <span>{{ item.badge }} &rarr;</span>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

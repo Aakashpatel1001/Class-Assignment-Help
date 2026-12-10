@@ -114,8 +114,17 @@
           <span class="meta-label">Includes:</span>
           <span class="meta-value">{{ service.deliverables }}</span>
         </div>
+        <a class="service-card-link" href="/services/{{ service.slug }}/">
+          <span>View service details</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
       </article>
       {% endfor %}
+    </div>
+
+    <div class="section-cta-strip">
+      <a class="btn btn-primary btn-sm" href="/services/">Explore All Services</a>
+      <a class="btn btn-outline btn-sm" href="/subjects/">Browse Subject Categories</a>
     </div>
   </div>
 </section>
