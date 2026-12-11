@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us — {{ site.brand_name }}{% endblock %}
+
+{% block content %}
+<section class="page-banner" aria-labelledby="contact-page-heading">
+  <div class="hero-backdrop" aria-hidden="true"></div>
+  <div class="container page-banner-inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Contact Us</span>
+    </nav>
+    <p class="hero-eyebrow">{{ page.eyebrow }}</p>
+    <h1 class="page-banner-title" id="contact-page-heading">{{ page.title }}</h1>
+    <p class="page-banner-subtitle">{{ page.subtitle }}</p>
+
+    <div class="detail-meta-bar contact-meta-bar">
+      {% for ch in channels %}
+        <div class="detail-meta-item">
+          <span>{{ ch.label }}</span>
+          {% if ch.href %}
+            <strong><a href="{{ ch.href }}">{{ ch.value }}</a></strong>
+          {% else %}
+            <strong>{{ ch.value }}</strong>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="inquiry-workspace-heading">
+  <div class="container detail-layout">
+    <div class="inquiry-card inquiry-card-bordered">
+      <div class="inquiry-card-header">
+        <div>
+          <h2 id="inquiry-workspace-heading">Request a Scope &amp; Quote</h2>
+          <p class="inquiry-caption">No account required. Direct response within {{ site.response_sla }}.</p>
+        </div>
+        <span class="inquiry-badge">Free Quote</span>
+      </div>
+
+      <form id="inquiry-form" novalidate>
+        {% csrf_token %}
+        <div class="form-row">
+          <label class="field-group">
+            <span>Your Name</span>
+            <input type="text" name="name" id="inquiry-name" placeholder="e.g., Aarav Patel" required>
+          </label>
+          <label class="field-group">
+            <span>Email Address</span>
+            <input type="email" name="email" id="inquiry-email" placeholder="aarav@college.edu.in" required>
+          </label>
+        </div>
+
+        <label class="field-group">
+          <span>Course / Assignment Topic</span>
+          <input
+            type="text"
+            name="subject"
+            id="inquiry-subject"
+            placeholder="e.g., Financial Accounting Case Study or Python Lab"
+            required
+          >
+        </label>
+
+        <div class="form-row form-row-3">
+          <label class="field-group">
+            <span>Pages / Modules</span>
+            <input type="number" name="pages" id="inquiry-pages" min="1" max="100" value="4" required>
+          </label>
+          <div class="field-group">
+            <label for="inquiry-turnaround"><span>Turnaround</span></label>
+            <select name="turnaround" id="inquiry-turnaround" data-custom-select>
+              <option value="standard" data-meta="5–7 Days • ₹399/pg">Standard (5–7 Days)</option>
+              <option value="priority" data-meta="48–72 Hours • ₹549/pg" selected>Priority (48–72 Hours)</option>
+              <option value="express" data-meta="24 Hours • ₹749/pg">Express (24 Hours)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="inquiry-level"><span>Level</span></label>
+            <select name="level" id="inquiry-level" data-custom-select>
+              <option value="high_school" data-meta="0.9x Rate">Class 11–12 / Diploma</option>
+              <option value="undergraduate" data-meta="Standard 1.0x" selected>Undergraduate (UG)</option>
+              <option value="graduate" data-meta="MBA / M.Tech / M.Sc">Postgraduate (PG)</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-block btn-lg" type="submit">
+          Send Assignment Inquiry
+        </button>
+
+        <div class="form-status" id="inquiry-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+
+    <aside class="detail-sidebar" aria-label="Contact guidance and direct channels">
+      <div class="sidebar-panel">
+        <h3>What to Include in Your Inquiry</h3>
+        <p class="sidebar-copy">Sharing these four details helps us confirm an exact scope faster:</p>
+        <ul class="included-list">
+          {% for item in checklist %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="sidebar-panel">
+        <h3>Direct Academic Desk</h3>
+        <p class="sidebar-copy">Prefer sending your rubric or syllabus attachment over email?</p>
+        <a class="btn btn-outline btn-block" href="mailto:{{ site.support_email }}">
+          Email {{ site.support_email }} &rarr;
+        </a>
+      </div>
+
+      <div class="sidebar-panel">
+        <h3>Helpful Links</h3>
+        <ul class="sidebar-links">
+          <li>
+            <a href="/services/">
+              <strong>Academic Support Services</strong>
+              <span>Explore &rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a href="/subjects/">
+              <strong>Subject Categories</strong>
+              <span>Browse &rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a href="/why-us/">
+              <strong>Why Students Choose Us</strong>
+              <span>Standards &rarr;</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

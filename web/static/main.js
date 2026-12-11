@@ -150,15 +150,25 @@ function initEstimatePreview() {
 
   if (!pagesInput || !turnaroundSelect || !levelSelect || !resultEl) return;
 
-  const rates = { standard: 14, priority: 19, express: 26 };
+  const rates = { standard: 399, priority: 549, express: 749 };
   const multipliers = { high_school: 0.9, undergraduate: 1.0, graduate: 1.25 };
+  const formatINR = (amount) => `\u20B9${Math.round(amount).toLocaleString("en-IN")}`;
 
   const updateEstimate = () => {
     const pages = Math.max(1, Math.min(100, Number.parseInt(pagesInput.value || "1", 10) || 1));
     const rate = rates[turnaroundSelect.value] || rates.priority;
     const multiplier = multipliers[levelSelect.value] || 1.0;
-    const total = (pages * rate * multiplier).toFixed(2);
-    resultEl.textContent = `$${total}`;
+    const total = pages * rate * multiplier;
+    resultEl.textContent = formatINR(total);
+
+    if (applyBtn && !document.getElementById("inquiry-form")) {
+      const params = new URLSearchParams({
+        pages: String(pages),
+        turnaround: turnaroundSelect.value,
+        level: levelSelect.value,
+      });
+      applyBtn.href = `/contact/?${params.toString()}`;
+    }
   };
 
   [pagesInput, turnaroundSelect, levelSelect].forEach((el) => {
@@ -381,7 +391,9 @@ function initInquiryForm() {
       }
 
       statusEl.className = "form-status is-success";
-      const est = data.estimate ? ` Estimated starting total: $${Number(data.estimate.estimated_usd).toFixed(2)}.` : "";
+      const est = data.estimate
+        ? ` Estimated starting total: \u20B9${Number(data.estimate.estimated_inr).toLocaleString("en-IN")}.`
+        : "";
       statusEl.textContent = `${data.message}${est}`;
       form.reset();
     } catch (err) {
@@ -408,13 +420,32 @@ function initScrollTopButton() {
 }
 
 function initSubjectPrefill() {
-  const subjectInput = document.getElementById("inquiry-subject");
-  if (!subjectInput) return;
-
   const params = new URLSearchParams(window.location.search);
-  const prefill = params.get("subject");
-  if (prefill && !subjectInput.value.trim()) {
-    subjectInput.value = prefill;
+
+  const subjectInput = document.getElementById("inquiry-subject");
+  const prefillSubject = params.get("subject");
+  if (subjectInput && prefillSubject && !subjectInput.value.trim()) {
+    subjectInput.value = prefillSubject;
+  }
+
+  const pagesInput = document.getElementById("inquiry-pages");
+  const prefillPages = params.get("pages");
+  if (pagesInput && prefillPages) {
+    pagesInput.value = prefillPages;
+  }
+
+  const turnaroundSelect = document.getElementById("inquiry-turnaround");
+  const prefillTurnaround = params.get("turnaround");
+  if (turnaroundSelect && prefillTurnaround && turnaroundSelect.querySelector(`option[value="${prefillTurnaround}"]`)) {
+    turnaroundSelect.value = prefillTurnaround;
+    turnaroundSelect.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+
+  const levelSelect = document.getElementById("inquiry-level");
+  const prefillLevel = params.get("level");
+  if (levelSelect && prefillLevel && levelSelect.querySelector(`option[value="${prefillLevel}"]`)) {
+    levelSelect.value = prefillLevel;
+    levelSelect.dispatchEvent(new Event("change", { bubbles: true }));
   }
 }
 

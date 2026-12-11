@@ -2,24 +2,222 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
+
+_STATIC_DIR = Path(__file__).resolve().parent.parent.parent / "static"
+
+
+def _get_asset_version() -> str:
+    """Return a cache-busting token derived from static asset timestamps."""
+    mtimes = [
+        int((_STATIC_DIR / name).stat().st_mtime)
+        for name in ("styles.css", "main.js")
+        if (_STATIC_DIR / name).exists()
+    ]
+    return str(max(mtimes)) if mtimes else "1"
 
 SITE_INFO: dict[str, Any] = {
     "brand_name": "Class Assignment Help",
     "tagline": "Structured Academic Guidance & Coursework Support",
-    "support_email": "support@classassignmenthelp.example",
+    "support_email": "support@classassignmenthelp.in",
     "response_sla": "Under 15 minutes",
     "year": 2026,
 }
 
 NAVIGATION_ITEMS: list[dict[str, str]] = [
     {"key": "home", "label": "Home", "href": "/#home"},
+    {"key": "trust", "label": "Why Us", "href": "/why-us/"},
     {"key": "services", "label": "Services", "href": "/services/"},
     {"key": "subjects", "label": "Subjects", "href": "/subjects/"},
-    {"key": "trust", "label": "Why Us", "href": "/#trust"},
+    {"key": "pricing", "label": "Pricing", "href": "/pricing/"},
+    {"key": "contact", "label": "Contact Us", "href": "/contact/"},
+]
+
+FOOTER_NAVIGATION_ITEMS: list[dict[str, str]] = [
+    {"key": "home", "label": "Home", "href": "/#home"},
+    {"key": "trust", "label": "Why Us", "href": "/why-us/"},
+    {"key": "services", "label": "Services", "href": "/services/"},
+    {"key": "subjects", "label": "Subjects", "href": "/subjects/"},
     {"key": "process", "label": "Process", "href": "/#process"},
-    {"key": "pricing", "label": "Pricing", "href": "/#pricing-cta"},
+    {"key": "pricing", "label": "Pricing", "href": "/pricing/"},
     {"key": "faqs", "label": "FAQs", "href": "/#faqs"},
+    {"key": "contact", "label": "Contact Us", "href": "/contact/"},
+]
+
+PRICING_DATA: dict[str, Any] = {
+    "eyebrow": "Transparent Pricing",
+    "title": "Fair, Deadline-Based Rates With Everything Included",
+    "subtitle": (
+        "Know what your assignment support costs before you commit. Every "
+        "quote includes formatting, bibliography, and revision coverage."
+    ),
+    "tiers": [
+        {
+            "key": "standard",
+            "name": "Standard Plan",
+            "turnaround": "5–7 Days",
+            "rate": "₹399",
+            "unit": "per page / module",
+            "note": "Best value for semester papers, lab reports, and planned coursework.",
+            "featured": False,
+        },
+        {
+            "key": "priority",
+            "name": "Priority Plan",
+            "turnaround": "48–72 Hours",
+            "rate": "₹549",
+            "unit": "per page / module",
+            "note": "Ideal for weekly assignments, case studies, and STEM problem sets.",
+            "featured": True,
+        },
+        {
+            "key": "express",
+            "name": "Express Plan",
+            "turnaround": "24 Hours",
+            "rate": "₹749",
+            "unit": "per page / module",
+            "note": "Dedicated fast-track specialist support for urgent deadlines.",
+            "featured": False,
+        },
+    ],
+    "included": [
+        "Title page & formatted bibliography",
+        "Originality & citation check",
+        "Complimentary rubric-aligned revisions",
+        "Direct progress updates",
+    ],
+    "primary_cta": {"label": "Calculate & Request Quote", "href": "/contact/"},
+}
+
+PRICING_FAQS: list[dict[str, str]] = [
+    {
+        "question": "How is a page or module counted?",
+        "answer": (
+            "One standard page is approximately 275 words (double-spaced). For STEM, "
+            "coding, or data analysis tasks, one module represents a discrete problem "
+            "or analytical section scoped upfront before work starts."
+        ),
+    },
+    {
+        "question": "Are academic level multipliers applied automatically?",
+        "answer": (
+            "Yes. Class 11–12 / Diploma requests receive a 0.9x rate, Undergraduate (UG) "
+            "uses the standard 1.0x rate, and Postgraduate (PG: MBA / M.Tech / M.Sc) "
+            "uses a 1.25x specialist rate."
+        ),
+    },
+    {
+        "question": "Are citations, title pages, or revisions charged extra?",
+        "answer": (
+            "No. Title pages, formatted reference lists, originality checks, and "
+            "rubric-aligned revisions are included in every quote with zero hidden fees."
+        ),
+    },
+]
+
+TRUST_DATA: dict[str, Any] = {
+    "eyebrow": "Trust & Proof",
+    "title": "Verified Proof Across Every Submission",
+    "subtitle": "Real student feedback and measurable delivery reliability.",
+    "testimonials": [
+        {
+            "initials": "AP",
+            "quote": (
+                "The statistical methodology breakdown in R helped me finally "
+                "understand regression diagnostics before my semester submission."
+            ),
+            "author": "Aarav P.",
+            "context": "M.Tech Data Science • Quantitative Methods",
+        },
+        {
+            "initials": "NK",
+            "quote": (
+                "Delivered six hours ahead of deadline with exact APA 7th "
+                "citations and clear notes explaining each rubric section."
+            ),
+            "author": "Neha K.",
+            "context": "B.Sc. Nursing • Evidence-Based Practice",
+        },
+        {
+            "initials": "RS",
+            "quote": (
+                "Their structural edit transformed a scattered draft into a "
+                "focused, well-cited financial analysis brief without losing my voice."
+            ),
+            "author": "Rohan S.",
+            "context": "MBA Finance • Capstone Seminar",
+        },
+    ],
+    "metrics": [
+        {"value": "98.4%", "label": "On-Time Delivery Rate"},
+        {"value": "4.9 / 5", "label": "Verified Student Rating"},
+        {"value": "50+", "label": "Academic Disciplines"},
+        {"value": "100%", "label": "Confidential & Original"},
+    ],
+}
+
+WHY_US_PILLARS: list[dict[str, str]] = [
+    {
+        "tag": "Specialist Matching",
+        "title": "Vetted Subject-Matter Mentors",
+        "description": (
+            "Assignments are assigned strictly to specialists holding M.Tech, MBA, "
+            "M.Sc, or doctoral qualifications in your exact course discipline."
+        ),
+    },
+    {
+        "tag": "Source Integrity",
+        "title": "Zero Fabricated Citations",
+        "description": (
+            "Every reference is cross-checked against peer-reviewed journals, "
+            "textbooks, and verified DOIs—never hallucinated links or filler."
+        ),
+    },
+    {
+        "tag": "Technical Rigor",
+        "title": "Tested Code & Verified Math",
+        "description": (
+            "Python, R, SQL, and MATLAB deliverables are executed against test cases "
+            "and paired with step-by-step derivations and output explanations."
+        ),
+    },
+    {
+        "tag": "Student Privacy",
+        "title": "Confidential & Plagiarism-Free",
+        "description": (
+            "Every submission is drafted from scratch against your syllabus rubric, "
+            "with your files kept strictly private and never reused or resold."
+        ),
+    },
+]
+
+WHY_US_COMPARISON: list[dict[str, str]] = [
+    {
+        "criterion": "Rubric & Syllabus Alignment",
+        "ours": "Checked line-by-line against your grading rubric and prompt",
+        "generic": "Generic template paragraphs loosely matching the title",
+    },
+    {
+        "criterion": "Sources & Citations",
+        "ours": "Verified peer-reviewed papers formatted in APA 7, MLA 9, IEEE, or Harvard",
+        "generic": "Unverified blog links or mismatched reference lists",
+    },
+    {
+        "criterion": "STEM & Coding Deliverables",
+        "ours": "Commented, reproducible scripts + step-by-step explanations",
+        "generic": "Uncommented snippets without logic or output checks",
+    },
+    {
+        "criterion": "Pricing Transparency",
+        "ours": "Clear upfront ₹ INR quote before work starts (₹399–₹749/unit)",
+        "generic": "Hidden surcharges for citations, title pages, or revisions",
+    },
+    {
+        "criterion": "Revisions & Support",
+        "ours": "Complimentary rubric-aligned revisions & under 15-min desk reply",
+        "generic": "Slow ticket queues or paid revision upsells",
+    },
 ]
 
 STANDARD_INCLUSIONS: list[dict[str, str]] = [
@@ -259,9 +457,9 @@ SERVICES_CATALOG: list[dict[str, Any]] = [
             "literature reviews where clarity of thesis and depth of scholarly "
             "synthesis determine your grade."
         ),
-        "starting_rate": "$14 / page",
+        "starting_rate": "₹399 / page",
         "turnaround_options": "24 Hours, 48–72 Hours, or 5–7 Days",
-        "academic_levels": "High School, Undergraduate & Graduate",
+        "academic_levels": "Class 11–12, Undergraduate & Postgraduate",
         "citation_styles": ["APA 7th", "MLA 9th", "Chicago", "Harvard"],
         "includes": [
             {
@@ -322,9 +520,9 @@ SERVICES_CATALOG: list[dict[str, Any]] = [
             "Built for longer empirical papers, industry case analyses, and policy "
             "studies requiring rigorous methodology, evidence tables, and structured conclusions."
         ),
-        "starting_rate": "$14 / page",
+        "starting_rate": "₹399 / page",
         "turnaround_options": "48–72 Hours or 5–7 Days (24h for concise briefs)",
-        "academic_levels": "Undergraduate, MBA & Master’s",
+        "academic_levels": "B.Com, BBA, BA, MBA & Master’s",
         "citation_styles": ["APA 7th", "Harvard", "Chicago", "Bluebook"],
         "includes": [
             {
@@ -385,9 +583,9 @@ SERVICES_CATALOG: list[dict[str, Any]] = [
             "Tailored for quantitative assignments, programming labs, and data "
             "analytics projects where both working code and clear explanation matter."
         ),
-        "starting_rate": "$19 / module",
+        "starting_rate": "₹549 / module",
         "turnaround_options": "24 Hours, 48–72 Hours, or 5–7 Days",
-        "academic_levels": "Undergraduate & Graduate STEM",
+        "academic_levels": "B.Tech, BCA, MCA, M.Sc & Engineering",
         "citation_styles": ["IEEE", "ACM", "APA 7th"],
         "includes": [
             {
@@ -448,9 +646,9 @@ SERVICES_CATALOG: list[dict[str, Any]] = [
             "Created for physics, chemistry, biology, and engineering lab courses "
             "requiring strict IMRaD structure, uncertainty calculations, and clean visual figures."
         ),
-        "starting_rate": "$14 / page",
+        "starting_rate": "₹399 / page",
         "turnaround_options": "48–72 Hours or 5–7 Days",
-        "academic_levels": "Undergraduate & Lab-Based Graduate",
+        "academic_levels": "B.Tech, B.Sc & Postgraduate Labs",
         "citation_styles": ["IEEE", "CSE", "ACS", "APA 7th"],
         "includes": [
             {
@@ -511,9 +709,9 @@ SERVICES_CATALOG: list[dict[str, Any]] = [
             "Ideal when you already have a draft and want an academic editor to "
             "strengthen structure, fix grammar and flow, and audit every citation."
         ),
-        "starting_rate": "$10 / page",
+        "starting_rate": "₹299 / page",
         "turnaround_options": "24 Hours, 48 Hours, or Standard",
-        "academic_levels": "All Academic Levels",
+        "academic_levels": "All University & College Levels",
         "citation_styles": ["APA 7th", "MLA 9th", "Chicago", "Harvard", "IEEE"],
         "includes": [
             {
@@ -574,9 +772,9 @@ SERVICES_CATALOG: list[dict[str, Any]] = [
             "Structured support for final-year capstones, seminar defenses, and "
             "executive project decks requiring crisp visual hierarchy and speaker scripts."
         ),
-        "starting_rate": "$16 / slide-module",
+        "starting_rate": "₹449 / slide-module",
         "turnaround_options": "48–72 Hours or 5–7 Days",
-        "academic_levels": "Senior Undergraduate, MBA & Master’s",
+        "academic_levels": "Final-Year B.Tech, MBA & M.Tech",
         "citation_styles": ["APA 7th", "Harvard", "IEEE"],
         "includes": [
             {
@@ -640,7 +838,9 @@ def get_base_context(active_nav: str = "home") -> dict[str, Any]:
     return {
         "site": SITE_INFO,
         "navigation": NAVIGATION_ITEMS,
+        "footer_navigation": FOOTER_NAVIGATION_ITEMS,
         "active_nav": active_nav,
+        "asset_version": _get_asset_version(),
     }
 
 
@@ -674,7 +874,7 @@ def get_homepage_context() -> dict[str, Any]:
                         "label": "Essays & Research",
                         "sample_title": "Analytical Essay & Literature Review",
                         "sample_meta": "APA 7th / MLA 9th / Chicago • Peer-Reviewed",
-                        "rate": "From $14 / page",
+                        "rate": "From ₹399 / page",
                         "checks": [
                             {"label": "Rubric Alignment", "value": "Verified line-by-line"},
                             {"label": "Citation Integrity", "value": "Real scholarly sources"},
@@ -720,46 +920,7 @@ def get_homepage_context() -> dict[str, Any]:
             ),
             "items": SERVICES_CATALOG,
         },
-        "trust": {
-            "eyebrow": "Trust & Proof",
-            "title": "Verified Proof Across Every Submission",
-            "subtitle": "Real student feedback and measurable delivery reliability.",
-            "testimonials": [
-                {
-                    "initials": "MR",
-                    "quote": (
-                        "The statistical methodology breakdown in R helped me finally "
-                        "understand regression diagnostics before my final submission."
-                    ),
-                    "author": "Maya R.",
-                    "context": "M.S. Data Analytics • Quantitative Methods",
-                },
-                {
-                    "initials": "DK",
-                    "quote": (
-                        "Delivered six hours ahead of deadline with exact APA 7th "
-                        "citations and clear notes explaining each rubric section."
-                    ),
-                    "author": "Daniel K.",
-                    "context": "B.S. Nursing • Evidence-Based Practice",
-                },
-                {
-                    "initials": "PS",
-                    "quote": (
-                        "Their structural edit transformed a scattered draft into a "
-                        "focused, well-cited policy brief without losing my voice."
-                    ),
-                    "author": "Priya S.",
-                    "context": "B.A. Public Policy • Capstone Seminar",
-                },
-            ],
-            "metrics": [
-                {"value": "98.4%", "label": "On-Time Delivery Rate"},
-                {"value": "4.9 / 5", "label": "Verified Student Rating"},
-                {"value": "50+", "label": "Academic Disciplines"},
-                {"value": "100%", "label": "Confidential & Original"},
-            ],
-        },
+        "trust": TRUST_DATA,
         "process": {
             "eyebrow": "How It Works",
             "title": "A Clear, Four-Step Academic Process",
@@ -802,47 +963,7 @@ def get_homepage_context() -> dict[str, Any]:
                 },
             ],
         },
-        "pricing_cta": {
-            "eyebrow": "Transparent Pricing",
-            "title": "Fair, Deadline-Based Rates With Everything Included",
-            "subtitle": (
-                "Know what your assignment support costs before you commit. Every "
-                "quote includes formatting, bibliography, and revision coverage."
-            ),
-            "tiers": [
-                {
-                    "name": "Standard Plan",
-                    "turnaround": "5–7 Days",
-                    "rate": "$14",
-                    "unit": "per page / module",
-                    "note": "Best value for semester papers, lab reports, and planned coursework.",
-                    "featured": False,
-                },
-                {
-                    "name": "Priority Plan",
-                    "turnaround": "48–72 Hours",
-                    "rate": "$19",
-                    "unit": "per page / module",
-                    "note": "Ideal for weekly assignments, case studies, and STEM problem sets.",
-                    "featured": True,
-                },
-                {
-                    "name": "Express Plan",
-                    "turnaround": "24 Hours",
-                    "rate": "$26",
-                    "unit": "per page / module",
-                    "note": "Dedicated fast-track specialist support for urgent deadlines.",
-                    "featured": False,
-                },
-            ],
-            "included": [
-                "Title page & formatted bibliography",
-                "Originality & citation check",
-                "Complimentary rubric-aligned revisions",
-                "Direct progress updates",
-            ],
-            "primary_cta": {"label": "Calculate & Request Quote", "href": "#contact-cta"},
-        },
+        "pricing_cta": PRICING_DATA,
         "faqs": {
             "eyebrow": "Frequently Asked Questions",
             "title": "Straight Answers Before You Start",
@@ -909,7 +1030,7 @@ def get_homepage_context() -> dict[str, Any]:
             "primary_cta_label": "Send Assignment Inquiry",
             "secondary_cta": {
                 "label": "Email Academic Desk",
-                "href": "mailto:support@classassignmenthelp.example",
+                "href": "mailto:support@classassignmenthelp.in",
             },
             "guarantees": [
                 "No obligation quote in under 15 minutes",
@@ -995,5 +1116,69 @@ def get_subject_detail_context(slug: str) -> dict[str, Any] | None:
         "subject": subject,
         "applicable_services": applicable_services,
         "other_subjects": other_subjects,
+        "standard_inclusions": STANDARD_INCLUSIONS,
+    }
+
+
+def get_why_us_context() -> dict[str, Any]:
+    """Return context for the dedicated Why Us / Academic Standards page."""
+    return {
+        **get_base_context("trust"),
+        "page": {
+            "eyebrow": "Why Choose Us",
+            "title": "Built on Academic Rigor, Originality, and Accountability",
+            "subtitle": (
+                "See why undergraduate and postgraduate students across India trust "
+                "our subject specialists for structured, rubric-aligned coursework support."
+            ),
+        },
+        "trust": TRUST_DATA,
+        "pillars": WHY_US_PILLARS,
+        "comparison": WHY_US_COMPARISON,
+        "standard_inclusions": STANDARD_INCLUSIONS,
+    }
+
+
+def get_contact_context() -> dict[str, Any]:
+    """Return context for the dedicated Contact Us & Scope Request page."""
+    return {
+        **get_base_context("contact"),
+        "page": {
+            "eyebrow": "Contact Academic Desk",
+            "title": "Share Your Assignment Brief & Get an Instant INR Scope",
+            "subtitle": (
+                "No account required. Tell us your subject, page or module scope, "
+                "and deadline—our coordination desk responds in under 15 minutes."
+            ),
+        },
+        "checklist": [
+            "Assignment prompt, topic, or syllabus instructions",
+            "Target word count, page count, or problem/code scope",
+            "Preferred citation style (APA 7, MLA 9, IEEE, Harvard, Chicago)",
+            "Submission deadline & academic level (Class 11–12, UG, or PG)",
+        ],
+        "channels": [
+            {"label": "Desk Email", "value": SITE_INFO["support_email"], "href": f"mailto:{SITE_INFO['support_email']}"},
+            {"label": "Response SLA", "value": "Under 15 minutes (Daily)", "href": ""},
+            {"label": "Coverage", "value": "50+ Disciplines • India & Global Curricula", "href": ""},
+        ],
+    }
+
+
+def get_pricing_context() -> dict[str, Any]:
+    """Return context for the dedicated Pricing & Quote Estimator page."""
+    return {
+        **get_base_context("pricing"),
+        "page": {
+            "eyebrow": "Transparent Pricing",
+            "title": "Clear, Deadline-Based ₹ INR Rates With Zero Hidden Fees",
+            "subtitle": (
+                "Compare turnaround tiers, calculate an instant starting estimate, "
+                "and review starting rates across every client-approved academic service."
+            ),
+        },
+        "pricing": PRICING_DATA,
+        "services": SERVICES_CATALOG,
+        "pricing_faqs": PRICING_FAQS,
         "standard_inclusions": STANDARD_INCLUSIONS,
     }

@@ -7,7 +7,7 @@ from django.conf import settings
 from django.contrib.staticfiles import finders
 from django.test import SimpleTestCase
 
-from web.apps.content.data import SERVICES_CATALOG, SUBJECT_CATEGORIES
+from web.apps.content.data import NAVIGATION_ITEMS, SERVICES_CATALOG, SUBJECT_CATEGORIES
 
 
 class Section20FolderStructureTests(SimpleTestCase):
@@ -59,8 +59,18 @@ class HomepageRedesignTests(SimpleTestCase):
 
         self.assertIn("Class Assignment Help", html)
         self.assertIn("Request Assignment Help", html)
+        self.assertIn("₹399", html)
+        self.assertNotIn("$14", html)
         self.assertNotIn("/login", html)
         self.assertNotIn("Sign in", html)
+
+        nav_block = html.split('id="primary-navigation"')[1].split("</nav>")[0]
+        self.assertNotIn("Process", nav_block)
+        self.assertNotIn("FAQs", nav_block)
+        self.assertEqual(
+            [item["label"] for item in NAVIGATION_ITEMS],
+            ["Home", "Why Us", "Services", "Subjects", "Pricing", "Contact Us"],
+        )
 
     def test_static_assets_resolve(self) -> None:
         self.assertIsNotNone(finders.find("styles.css"))
@@ -93,8 +103,8 @@ class ApiResourcesTests(SimpleTestCase):
         good_response = self.client.post(
             "/api/resources/inquiry/",
             data={
-                "name": "Alex Morgan",
-                "email": "alex@university.edu",
+                "name": "Aarav Patel",
+                "email": "aarav@college.edu.in",
                 "subject": "Macroeconomics Essay",
                 "pages": 4,
                 "turnaround": "priority",
@@ -105,7 +115,8 @@ class ApiResourcesTests(SimpleTestCase):
         self.assertEqual(good_response.status_code, 200)
         body = good_response.json()
         self.assertTrue(body["ok"])
-        self.assertEqual(body["estimate"]["estimated_usd"], 76.0)
+        self.assertEqual(body["estimate"]["currency"], "INR")
+        self.assertEqual(body["estimate"]["estimated_inr"], 2196)
 
     def test_services_and_subjects_resources(self) -> None:
         services_res = self.client.get("/api/resources/services/")
@@ -158,3 +169,44 @@ class AcademicSupportServicesTests(SimpleTestCase):
 
         missing_subject = self.client.get("/subjects/unknown-department/")
         self.assertEqual(missing_subject.status_code, 404)
+
+
+class WhyUsPageTests(SimpleTestCase):
+    """Verify the dedicated Why Us page renders pillars, comparison, and proof."""
+
+    def test_why_us_page_renders(self) -> None:
+        response = self.client.get("/why-us/")
+        self.assertEqual(response.status_code, 200)
+        rendered = response.content.decode("utf-8")
+        self.assertIn("Built on Academic Rigor, Originality, and Accountability", rendered)
+        self.assertIn("Vetted Subject-Matter Mentors", rendered)
+        self.assertIn("How Our Academic Workflow Compares", rendered)
+        self.assertIn("Aarav P.", rendered)
+
+
+class ContactPageTests(SimpleTestCase):
+    """Verify the dedicated Contact Us page renders and submits inquiries."""
+
+    def test_contact_page_renders_form_and_channels(self) -> None:
+        response = self.client.get("/contact/")
+        self.assertEqual(response.status_code, 200)
+        rendered = response.content.decode("utf-8")
+        self.assertIn("Share Your Assignment Brief", rendered)
+        self.assertIn('id="inquiry-form"', rendered)
+        self.assertIn("₹399/pg", rendered)
+        self.assertIn("support@classassignmenthelp.in", rendered)
+
+
+class PricingPageTests(SimpleTestCase):
+    """Verify the dedicated Pricing page renders INR plans, calculator, and rates table."""
+
+    def test_pricing_page_renders(self) -> None:
+        response = self.client.get("/pricing/")
+        self.assertEqual(response.status_code, 200)
+        rendered = response.content.decode("utf-8")
+        self.assertIn("Clear, Deadline-Based ₹ INR Rates", rendered)
+        self.assertIn("₹399", rendered)
+        self.assertIn("₹549", rendered)
+        self.assertIn("₹749", rendered)
+        self.assertIn("Interactive INR Estimate Calculator", rendered)
+        self.assertIn("Starting Rates Across Support Tracks", rendered)

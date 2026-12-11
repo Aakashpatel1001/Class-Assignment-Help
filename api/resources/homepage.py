@@ -16,9 +16,9 @@ from web.apps.content.data import (
 )
 
 TURNAROUND_RATES = {
-    "standard": {"label": "Standard (5-7 Days)", "rate": 14},
-    "priority": {"label": "Priority (48-72 Hours)", "rate": 19},
-    "express": {"label": "Express (24 Hours)", "rate": 26},
+    "standard": {"label": "Standard (5-7 Days)", "rate": 399},
+    "priority": {"label": "Priority (48-72 Hours)", "rate": 549},
+    "express": {"label": "Express (24 Hours)", "rate": 749},
 }
 
 ACADEMIC_LEVEL_MULTIPLIER = {
@@ -93,7 +93,7 @@ def inquiry_resource(request: HttpRequest) -> JsonResponse:
 
     rate_info = TURNAROUND_RATES.get(turnaround, TURNAROUND_RATES["priority"])
     multiplier = ACADEMIC_LEVEL_MULTIPLIER.get(level, 1.0)
-    estimated_total = round(pages * rate_info["rate"] * multiplier, 2)
+    estimated_total = round(pages * rate_info["rate"] * multiplier)
 
     return JsonResponse(
         {
@@ -105,7 +105,8 @@ def inquiry_resource(request: HttpRequest) -> JsonResponse:
             "estimate": {
                 "pages": pages,
                 "turnaround": rate_info["label"],
-                "estimated_usd": estimated_total,
+                "currency": "INR",
+                "estimated_inr": estimated_total,
             },
         }
     )

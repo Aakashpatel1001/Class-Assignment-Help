@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.eyebrow }} — {{ site.brand_name }}{% endblock %}
+
+{% block content %}
+<section class="page-banner" aria-labelledby="why-us-heading">
+  <div class="hero-backdrop" aria-hidden="true"></div>
+  <div class="container page-banner-inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Why Us</span>
+    </nav>
+    <p class="hero-eyebrow">{{ page.eyebrow }}</p>
+    <h1 class="page-banner-title" id="why-us-heading">{{ page.title }}</h1>
+    <p class="page-banner-subtitle">{{ page.subtitle }}</p>
+
+    <div class="detail-meta-bar">
+      {% for metric in trust.metrics %}
+        <div class="detail-meta-item">
+          <span>{{ metric.label }}</span>
+          <strong>{{ metric.value }}</strong>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="hero-actions">
+      <a class="btn btn-gold btn-lg" href="/contact/">
+        <span>Request Assignment Help</span>
+        <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="btn btn-glass btn-lg" href="/services/">Explore Services</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="why-pillars-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Core Academic Commitments</span>
+      <h2 class="section-title" id="why-pillars-heading">Why Students Rely on Our Academic Desk</h2>
+      <p class="section-subtitle">
+        Every deliverable is built around subject competence, verifiable sources, and clear accountability.
+      </p>
+    </div>
+
+    <div class="why-pillars-grid">
+      {% for pillar in pillars %}
+        <article class="catalog-card">
+          <div class="catalog-card-top">
+            <span class="service-tag">{{ pillar.tag }}</span>
+            <span class="inclusion-index">0{{ forloop.counter }}</span>
+          </div>
+          <h3 class="catalog-title">{{ pillar.title }}</h3>
+          <p class="catalog-summary">{{ pillar.description }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-surface" aria-labelledby="comparison-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Standard Comparison</span>
+      <h2 class="section-title" id="comparison-heading">How Our Academic Workflow Compares</h2>
+      <p class="section-subtitle">
+        Transparent scope, real peer-reviewed sources, and rubric discipline versus generic help sites.
+      </p>
+    </div>
+
+    <div class="comparison-wrap">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th scope="col">Evaluation Criteria</th>
+            <th scope="col">{{ site.brand_name }}</th>
+            <th scope="col">Generic Essay Sites</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in comparison %}
+            <tr>
+              <th scope="row">{{ row.criterion }}</th>
+              <td class="comparison-ours">
+                <div class="comparison-ours-inner">
+                  <span class="comparison-check" aria-hidden="true">&#10003;</span>
+                  <span>{{ row.ours }}</span>
+                </div>
+              </td>
+              <td class="comparison-generic">{{ row.generic }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="why-reviews-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">{{ trust.eyebrow }}</span>
+      <h2 class="section-title" id="why-reviews-heading">{{ trust.title }}</h2>
+      <p class="section-subtitle">{{ trust.subtitle }}</p>
+    </div>
+
+    <div class="testimonials-grid" aria-label="Verified student reviews">
+      {% for review in trust.testimonials %}
+        <blockquote class="testimonial-card">
+          <div class="testimonial-top">
+            <span class="testimonial-stars" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="testimonial-verified">Verified Student</span>
+          </div>
+          <p class="testimonial-quote">“{{ review.quote }}”</p>
+          <footer class="testimonial-author">
+            <span class="author-badge" aria-hidden="true">{{ review.initials }}</span>
+            <div class="author-meta">
+              <strong>{{ review.author }}</strong>
+              <span>{{ review.context }}</span>
+            </div>
+          </footer>
+        </blockquote>
+      {% endfor %}
+    </div>
+
+    <div class="why-cta-band">
+      <div>
+        <h3>Ready to scope your upcoming coursework?</h3>
+        <p>Get a clear, no-obligation ₹ INR estimate in under 15 minutes.</p>
+      </div>
+      <div class="why-cta-actions">
+        <a class="btn btn-primary btn-lg" href="/contact/">Request Quote Now</a>
+        <a class="btn btn-outline btn-lg" href="/subjects/">Browse Subjects</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

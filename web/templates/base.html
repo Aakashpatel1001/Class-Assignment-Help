@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{% static 'styles.css' %}">
+  <link rel="stylesheet" href="{% static 'styles.css' %}?v={{ asset_version }}">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -45,7 +45,7 @@
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn-primary btn-sm nav-cta" href="/#contact-cta">Get Help Now</a>
+        <a class="btn btn-primary btn-sm nav-cta" href="/contact/">Get Help Now</a>
         <button
           class="nav-toggle"
           type="button"
@@ -91,10 +91,9 @@
         <div class="footer-col">
           <h3 class="footer-heading">Navigation</h3>
           <ul class="footer-links">
-            {% for item in navigation %}
+            {% for item in footer_navigation %}
               <li><a href="{{ item.href }}">{{ item.label }}</a></li>
             {% endfor %}
-            <li><a href="/#contact-cta">Contact Desk</a></li>
           </ul>
         </div>
 
@@ -142,6 +141,6 @@
     </svg>
   </button>
 
-  <script src="{% static 'main.js' %}" defer></script>
+  <script src="{% static 'main.js' %}?v={{ asset_version }}" defer></script>
 </body>
 </html>

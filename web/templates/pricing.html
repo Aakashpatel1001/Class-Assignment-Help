@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+{% block title %}Pricing — {{ site.brand_name }}{% endblock %}
+
+{% block content %}
+<section class="page-banner" aria-labelledby="pricing-page-heading">
+  <div class="hero-backdrop" aria-hidden="true"></div>
+  <div class="container page-banner-inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Pricing</span>
+    </nav>
+    <p class="hero-eyebrow">{{ page.eyebrow }}</p>
+    <h1 class="page-banner-title" id="pricing-page-heading">{{ page.title }}</h1>
+    <p class="page-banner-subtitle">{{ page.subtitle }}</p>
+
+    <div class="detail-meta-bar contact-meta-bar">
+      {% for tier in pricing.tiers %}
+        <div class="detail-meta-item">
+          <span>{{ tier.name }} ({{ tier.turnaround }})</span>
+          <strong>{{ tier.rate }} {{ tier.unit }}</strong>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="plans-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">{{ pricing.eyebrow }}</span>
+      <h2 class="section-title" id="plans-heading">{{ pricing.title }}</h2>
+      <p class="section-subtitle">{{ pricing.subtitle }}</p>
+    </div>
+
+    <div class="pricing-grid">
+      {% for tier in pricing.tiers %}
+        <article class="pricing-card {% if tier.featured %}pricing-card-featured{% endif %}">
+          {% if tier.featured %}
+            <span class="featured-badge">Most Requested</span>
+          {% endif %}
+          <h3 class="tier-name">{{ tier.name }}</h3>
+          <p class="tier-turnaround">Turnaround: {{ tier.turnaround }}</p>
+          <div class="tier-price">
+            <span class="price-amount">{{ tier.rate }}</span>
+            <span class="price-unit">{{ tier.unit }}</span>
+          </div>
+          <p class="tier-note">{{ tier.note }}</p>
+          <a
+            class="btn {% if tier.featured %}btn-primary{% else %}btn-outline{% endif %} btn-block"
+            href="/contact/?turnaround={{ tier.key }}"
+          >
+            Select {{ tier.name }}
+          </a>
+        </article>
+      {% endfor %}
+    </div>
+
+    <div class="estimator-bar" aria-label="Quick estimate calculator">
+      <div class="estimator-info">
+        <h3>Interactive INR Estimate Calculator</h3>
+        <ul class="included-list">
+          {% for inc in pricing.included %}
+            <li>{{ inc }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="estimator-controls">
+        <label class="field-group">
+          <span>Pages / Modules</span>
+          <input type="number" id="calc-pages" min="1" max="100" value="4">
+        </label>
+        <div class="field-group">
+          <label for="calc-turnaround"><span>Turnaround</span></label>
+          <select id="calc-turnaround" data-custom-select>
+            <option value="standard" data-meta="5–7 Days • ₹399/pg">Standard (5–7 Days)</option>
+            <option value="priority" data-meta="48–72 Hours • ₹549/pg" selected>Priority (48–72 Hours)</option>
+            <option value="express" data-meta="24 Hours • ₹749/pg">Express (24 Hours)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="calc-level"><span>Academic Level</span></label>
+          <select id="calc-level" data-custom-select>
+            <option value="high_school" data-meta="0.9x Rate">Class 11–12 / Diploma</option>
+            <option value="undergraduate" data-meta="Standard 1.0x" selected>Undergraduate (UG)</option>
+            <option value="graduate" data-meta="MBA / M.Tech / M.Sc">Postgraduate (PG)</option>
+          </select>
+        </div>
+        <div class="estimate-output">
+          <span class="estimate-label">Estimated Starting Total</span>
+          <strong class="estimate-value" id="calc-result">₹2,196</strong>
+          <a class="btn btn-primary btn-sm" id="apply-estimate-btn" href="/contact/?pages=4&turnaround=priority&level=undergraduate">
+            {{ pricing.primary_cta.label }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-surface" aria-labelledby="service-rates-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Service-Wise Rates</span>
+      <h2 class="section-title" id="service-rates-heading">Starting Rates Across Support Tracks</h2>
+      <p class="section-subtitle">
+        Compare baseline starting rates by service type and explore exact deliverables before requesting your quote.
+      </p>
+    </div>
+
+    <div class="comparison-wrap">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th scope="col">Academic Support Service</th>
+            <th scope="col">Starting Rate</th>
+            <th scope="col">Turnaround Options</th>
+            <th scope="col">Academic Levels</th>
+            <th scope="col">Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for service in services %}
+            <tr>
+              <th scope="row">{{ service.title }}</th>
+              <td><strong>{{ service.starting_rate }}</strong></td>
+              <td>{{ service.turnaround_options }}</td>
+              <td>{{ service.academic_levels }}</td>
+              <td>
+                <a class="service-card-link" href="/services/{{ service.slug }}/">View scope &rarr;</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="pricing-faqs-heading">
+  <div class="container faq-container">
+    <div class="section-header">
+      <span class="section-eyebrow">Pricing Questions</span>
+      <h2 class="section-title" id="pricing-faqs-heading">How Quotes &amp; Billing Work</h2>
+    </div>
+
+    <div class="faq-list">
+      {% for faq in pricing_faqs %}
+        <article class="faq-item">
+          <h3 class="faq-question-heading">
+            <button
+              class="faq-trigger"
+              type="button"
+              aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
+              aria-controls="pricing-faq-panel-{{ forloop.counter }}"
+              id="pricing-faq-trigger-{{ forloop.counter }}"
+            >
+              <span>{{ faq.question }}</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div
+            class="faq-panel"
+            id="pricing-faq-panel-{{ forloop.counter }}"
+            role="region"
+            aria-labelledby="pricing-faq-trigger-{{ forloop.counter }}"
+            {% if not forloop.first %}hidden{% endif %}
+          >
+            <p>{{ faq.answer }}</p>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
